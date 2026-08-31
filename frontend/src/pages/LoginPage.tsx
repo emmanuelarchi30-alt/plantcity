@@ -33,8 +33,10 @@ export function LoginPage() {
     try {
       await login(email, password);
 
-      if (email.trim().toLowerCase() === 'admin@example.com') {
-        toast.success('¡Bienvenido, administrador!');
+      if (email.trim().toLowerCase() === 'emmanuel@gmail.com') {
+        toast.success('¡Bienvenido, líder Emmanuel!');
+      } else if (email.trim().toLowerCase() === 'admin@example.com') {
+        toast.success('¡Bienvenido, usuario de prueba!');
       } else {
         toast.success('¡Bienvenido de nuevo!');
       }

@@ -1,9 +1,12 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 
-const ADMIN_EMAIL = 'admin@example.com';
-const ADMIN_PASSWORD = 'admin123!';
-const ADMIN_NAME = 'Admin';
+const LEADER_EMAIL = 'emmanuel@gmail.com';
+const LEADER_PASSWORD = 'Emmanuel123!';
+const LEADER_NAME = 'Emmanuel';
+const DEMO_EMAIL = 'admin@example.com';
+const DEMO_PASSWORD = 'admin123!';
+const DEMO_NAME = 'Usuario de prueba';
 
 export class InitSchema1787602695769 implements MigrationInterface {
   name = 'InitSchema1787602695769';
@@ -47,10 +50,17 @@ export class InitSchema1787602695769 implements MigrationInterface {
       `ALTER TABLE "favorites" ADD CONSTRAINT "FK_favorites_event" FOREIGN KEY ("event_id") REFERENCES "events"("id") ON DELETE CASCADE ON UPDATE NO ACTION`,
     );
 
-    const hashedPassword = await bcrypt.hash(ADMIN_PASSWORD, 10);
+    const leaderPassword = await bcrypt.hash(LEADER_PASSWORD, 10);
+    const demoPassword = await bcrypt.hash(DEMO_PASSWORD, 10);
+
     await queryRunner.query(
       `INSERT INTO "users" ("name", "email", "password", "role") VALUES ($1, $2, $3, 'admin')`,
-      [ADMIN_NAME, ADMIN_EMAIL, hashedPassword],
+      [LEADER_NAME, LEADER_EMAIL, leaderPassword],
+    );
+
+    await queryRunner.query(
+      `INSERT INTO "users" ("name", "email", "password", "role") VALUES ($1, $2, $3, 'user')`,
+      [DEMO_NAME, DEMO_EMAIL, demoPassword],
     );
   }
 

@@ -1,5 +1,7 @@
 # PlanCity
 
+Repository: https://github.com/emmanuelarchi30-alt/plantcity
+
 PlanCity is a platform for discovering local events and experiences designed to help users explore activities, save favorites, and manage their profile in a clear and modern way. The application combines a robust REST API in NestJS with a frontend in React + Vite, with a premium dark visual language and glassmorphism-inspired styling influenced by the aesthetic of iPhone.
 
 I developed this app with the goal of creating a fast, visually appealing, and useful experience for both users and administrators. The idea was that anyone could browse events, discover categories, reserve or save content, and that the team behind the platform could also manage it without friction.
